@@ -54,7 +54,7 @@ packages:
       bms_name: "АКБ 1"
       bms_type: "LiFePO4 8S / 24V"
       bms_cells: '8'
-      bms_mac: "A4:C1:38:06:E1:9F"
+      bms_mac: "A4:C1:A4:A4:A4:A4"
       bms_protocol: JK02_32S
 
   # bms2: !include
