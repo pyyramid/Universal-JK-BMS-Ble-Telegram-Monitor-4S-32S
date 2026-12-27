@@ -1,0 +1,31 @@
+Реєстрація бота в Telegram
+
+1. Відкрийте Telegram і знайдіть через пошук офіційного бота @BotFather
+   (обов'язково перевірте наявність синьої галочки верифікації).
+2. Натисніть Start або надішліть команду /start.
+3. Надішліть команду /newbot, щоб створити нового бота.
+4. Введіть ім'я бота (відображатиметься у списку чатів, наприклад: Мій помічник).
+5. Введіть юзернейм (username) бота — він має бути унікальним, написаним латиницею
+   і обов'язково закінчуватися на bot (наприклад: my_helper_2026_bot).
+6. У відповідь @BotFather надішле повідомлення з API Token (виглядає приблизно так:
+   4444444444:ghfhfhzdgshthzzdgEr4rszdgsrrgs). Збережіть цей токен і нікому 
+   не показуйте — це ключ керування вашим ботом.
+
+(На цьому етапі бот уже існує в месенджері, але ще не вміє відповідати).
+
+--------------------------------------------------------------------------------
+
+Registering a Telegram Bot
+
+1. Open Telegram and search for the official @BotFather bot
+   (be sure to verify the blue verification checkmark).
+2. Tap Start or send the /start command.
+3. Send the /newbot command to create a new bot.
+4. Enter a display name for the bot (shown in your chat list, e.g.: My Helper).
+5. Enter a username for the bot — it must be unique, use Latin characters only,
+   and end with "bot" (e.g.: my_helper_2026_bot).
+6. @BotFather will reply with an API Token (it looks something like this:
+   4444444444:ghfhfhzdgshthzzdgEr4rszdgsrrgs). Save this token and never share
+   it with anyone — it is the control key for your bot.
+
+(At this stage, the bot already exists in Telegram, but cannot reply yet.)

@@ -1,0 +1,80 @@
+# Універсальна конфігурація підключення JK BMS (1–3 батареї, від 4S/12V до 32S).
+# Усі MAC-адреси, типи АКБ та кількість комірок задаються ЛИШЕ в цьому файлі.
+#
+# Типові пресети для bms_type та bms_cells:
+#   - 12V / 4S:  bms_type: "LiFePO4 4S / 12V",  bms_cells: '4'
+#   - 24V / 8S:  bms_type: "LiFePO4 8S / 24V",  bms_cells: '8'
+#   - 36V / 12S: bms_type: "LiFePO4 12S / 36V", bms_cells: '12'
+#   - 48V / 16S: bms_type: "LiFePO4 16S / 48V", bms_cells: '16'
+#   - 24S:       bms_type: "LiFePO4 24S",       bms_cells: '24'
+#   - 32S:       bms_type: "LiFePO4 32S",       bms_cells: '32'
+# (Можна комбінувати різні АКБ на одній ESP32, наприклад BMS 1 = 8S/24V, BMS 2 = 16S/48V.)
+#
+# За замовчуванням активна лише BMS 1 (24V / 8S).
+# Щоб увімкнути BMS 2 або BMS 3:
+#   1) Розкоментуйте відповідний блок нижче (приберіть "# ").
+#   2) Впишіть реальну MAC-адресу, підпис bms_type та кількість комірок bms_cells (1..32).
+#   3) Перевірте bms_protocol:
+#      - JK02_32S — для нових плат JK (v11+ / v14+ / PB, до 32S)
+#      - JK02_24S — для старіших плат JK (< v11, до 24S)
+#      - JK04     — для дуже старих плат (<= v3.0)
+#
+# УВАГА: bms_idx (0, 1, 2) та bms_id (bms1, bms2, bms3) мають бути унікальними.
+#
+# ------------------------------------------------------------------------------
+# Universal JK BMS connection configuration (1–3 batteries, 4S/12V up to 32S).
+# All MAC addresses, battery types, and cell counts are configured ONLY in this file.
+#
+# Common presets for bms_type and bms_cells:
+#   - 12V / 4S:  bms_type: "LiFePO4 4S / 12V",  bms_cells: '4'
+#   - 24V / 8S:  bms_type: "LiFePO4 8S / 24V",  bms_cells: '8'
+#   - 36V / 12S: bms_type: "LiFePO4 12S / 36V", bms_cells: '12'
+#   - 48V / 16S: bms_type: "LiFePO4 16S / 48V", bms_cells: '16'
+#   - 24S:       bms_type: "LiFePO4 24S",       bms_cells: '24'
+#   - 32S:       bms_type: "LiFePO4 32S",       bms_cells: '32'
+# (You can mix different packs on one ESP32, e.g., BMS 1 = 8S/24V, BMS 2 = 16S/48V.)
+#
+# By default, only BMS 1 (24V / 8S) is enabled.
+# To enable BMS 2 or BMS 3:
+#   1) Uncomment the corresponding block below (remove "# ").
+#   2) Enter the real MAC address, bms_type label, and cell count bms_cells (1..32).
+#   3) Check bms_protocol:
+#      - JK02_32S — for newer JK boards (v11+ / v14+ / PB, up to 32S)
+#      - JK02_24S — for older JK boards (< v11, up to 24S)
+#      - JK04     — for very old boards (<= v3.0)
+#
+# NOTE: bms_idx (0, 1, 2) and bms_id (bms1, bms2, bms3) must be unique.
+
+packages:
+  bms1: !include
+    file: bms-unit.yaml
+    vars:
+      bms_idx: '0'
+      bms_id: bms1
+      bms_name: "АКБ 1"
+      bms_type: "LiFePO4 8S / 24V"
+      bms_cells: '8'
+      bms_mac: "A4:C1:38:06:E1:9F"
+      bms_protocol: JK02_32S
+
+  # bms2: !include
+  #   file: bms-unit.yaml
+  #   vars:
+  #     bms_idx: '1'
+  #     bms_id: bms2
+  #     bms_name: "АКБ 2"
+  #     bms_type: "LiFePO4 16S / 48V"
+  #     bms_cells: '16'
+  #     bms_mac: "00:00:00:00:00:02"
+  #     bms_protocol: JK02_32S
+
+  # bms3: !include
+  #   file: bms-unit.yaml
+  #   vars:
+  #     bms_idx: '2'
+  #     bms_id: bms3
+  #     bms_name: "АКБ 3"
+  #     bms_type: "LiFePO4 4S / 12V"
+  #     bms_cells: '4'
+  #     bms_mac: "00:00:00:00:00:03"
+  #     bms_protocol: JK02_32S
