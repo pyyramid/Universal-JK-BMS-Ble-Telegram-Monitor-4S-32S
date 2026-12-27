@@ -108,6 +108,7 @@
 A universal **ESPHome (ESP-IDF)** project for monitoring **1 to 3** battery packs (**12V/4S, 24V/8S, 36V/12S, 48V/16S, and up to 24S/32S**) equipped with **JK BMS** boards over Bluetooth Low Energy (BLE). Supports **Telegram** alerts and combined status reports, **Home Assistant** integration, and a local web interface.
 
 > This configuration operates in **read-only** mode (it does not toggle BMS charging/discharging MOSFET switches).
+<img width="425" height="441" alt="image" src="https://github.com/user-attachments/assets/7824921c-ec7b-42db-8bcb-708dadb86292" />
 
 ### Features
 
